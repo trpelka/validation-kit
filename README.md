@@ -38,11 +38,16 @@ No brief is written on exit `1`.
    - Item types: `competitor`, `price`, `paid_demand`, `feasibility`, `legal`.
      Search targets: `paid_demand`, `competitors`, `price`, `feasibility`,
      `other`.
+   - A `paid_demand` item counts only with `demand_proof` set to `payment`
+     (then `value_eur` must be above 0) or `buyer_request` (then `buyer` must
+     name who asked to buy or hire). `demand_proof: "signal"`, a missing
+     `demand_proof` or a forum complaint gives a WARN and does not count.
 2. **Gives one of three verdicts from fixed rules.**
    - **BOUNDED TEST:** at least 2 competitor prices (`competitor` or `price`
-     items with `value_eur`), at least 1 paid-demand item, at least 1
-     feasibility item, a route to the first 10 buyers, a stop rule, and a time
-     budget of 30 days or less.
+     items with `value_eur`), at least 1 counting paid-demand item (a buyer
+     payment or a named public buyer request), at least 1 feasibility item, a
+     route to the first 10 buyers, a stop rule, and a time budget of 30 days
+     or less.
    - **NOT ENOUGH EVIDENCE:** the file is valid but one or more of these is
      missing. The brief lists each gap.
    - **DROP:** at least two paid-demand searches returned `not_found` and no
@@ -71,7 +76,7 @@ No brief is written on exit `1`.
 | `stop_rule` | When you stop, with a date or a limit |
 | `route_to_buyer` | List of concrete steps to reach the first 10 buyers |
 | `searches` | Each search: date, where, target, query, result, note |
-| `evidence` | Items: type, source name, URL, checked date, quote, `value_eur`, notes |
+| `evidence` | Items: type, source name, URL, checked date, quote, `value_eur`, notes. For `paid_demand`: `demand_proof` (`payment` or `buyer_request`), `buyer` for a request |
 
 The sample file `ideas/gpsr-packs.json` uses the GPSR pack idea. It gets
 **NOT ENOUGH EVIDENCE** because no paid-demand evidence is recorded yet. That
@@ -85,11 +90,13 @@ cover the registers. That is the honest result too.
 Two more example files compare other options:
 
 - `ideas/regulatory-impact-brief.json` gets **NOT ENOUGH EVIDENCE**: cheap
-  tools already send automated rule alerts, and no buyer showed payment for a
-  monthly brief. Sellers do pay for GPSR and representative work nearby.
-- `ideas/supply-chain-early-warning.json` gets **DROP**: two paid-demand
-  searches found no buyer payment, and cheap local rivals already cover the
-  registers.
+tools already send automated rule alerts, and no buyer showed payment for a
+monthly brief. Sellers do pay for GPSR and representative work nearby.
+- `ideas/ai-claims-audit.json` gets **NOT ENOUGH EVIDENCE**: three priced
+rivals, a delivery check and a 30-day buyer route are recorded. The only
+buyer item is an anonymous forum complaint, so it is marked as a `signal` and
+does not count. No buyer payment or public purchase request is recorded yet,
+and one paid-demand search found nothing.
 
 ## Install as a command (optional)
 

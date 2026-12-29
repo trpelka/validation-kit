@@ -1,0 +1,85 @@
+{
+  "slug": "ai-claims-audit",
+  "idea": "Multilingual AI claims audit with primary-source evidence",
+  "buyer": "European brands and export agencies that sell in 3 or more languages",
+  "price_planned_eur": 390,
+  "time_budget_days": 30,
+  "stop_rule": "Stop after 30 days if there are no paid orders and fewer than 5 sample requests from 15 contacts.",
+  "route_to_buyer": [
+    "Send one free sample finding to 10 European e-commerce brands with sites in 3 or more languages",
+    "Offer a white-label audit to 5 SEO and marketing agencies",
+    "Post one sample audit in 2 e-commerce communities with one fixed price"
+  ],
+  "searches": [
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "competitors",
+      "query": "AI accuracy audit service brands ChatGPT false claims price multilingual",
+      "result": "found",
+      "note": "Many vendors with public prices: QuotedWrong EUR 149 one-time, dijitalicerik EUR 149 test, EUR 390 with corrections, EUR 190 a month, SIGNALS USD 1,500, Arbling USD 99 to USD 499, FoundYet from EUR 1,500, Fakta from USD 2,500. Most offer one country and one language."
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "paid_demand",
+      "query": "brands pay AI misinformation audit ChatGPT incorrect information about my company",
+      "result": "found",
+      "note": "Found company complaint threads asking how to fix wrong AI answers, plus vendor case studies. The public request for help is recorded below as a buyer signal. No buyer in the results stated a payment."
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "paid_demand",
+      "query": "hired agency fix ChatGPT wrong information about my business paid accuracy audit forum",
+      "result": "not_found",
+      "note": "No buyer post with a payment for an AI accuracy audit. Found a Reddit post about a paid USD 1,800 content audit (not an AI accuracy audit) and more vendor pages."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "competitor",
+      "source_name": "QuotedWrong",
+      "source_url": "https://quotedwrong.com/pricing",
+      "checked": "2026-12-29",
+      "quote": "€149 or $149 one time",
+      "value_eur": 149,
+      "notes": "Human-reviewed audit: 28 planned responses from ChatGPT, Claude, Gemini and Perplexity, one company or domain, one country and language. No subscription and no monitoring."
+    },
+    {
+      "type": "competitor",
+      "source_name": "dijitalicerik AI Brand Accuracy",
+      "source_url": "https://dijitalicerik.org/en/ai-brand-accuracy",
+      "checked": "2026-12-29",
+      "quote": "The test is a one-time €149. With corrections it is €390. The monthly check costs €190.",
+      "value_eur": 390,
+      "notes": "40 brand questions on 4 platforms, repeated runs, source tracing, corrections and retest in the EUR 390 plan. Monthly check has a 3-month minimum. Price varies with the number of languages."
+    },
+    {
+      "type": "competitor",
+      "source_name": "SIGNALS AI Answer Accuracy",
+      "source_url": "https://signalscite.com/ai-answer-accuracy",
+      "checked": "2026-12-29",
+      "quote": "Accuracy Audit $1,500",
+      "value_eur": 1380,
+      "notes": "One-time audit in 10 business days for B2B companies, 4 engines. Correction sprint from USD 3,000; monitoring USD 500 a month with a 3-month minimum. About EUR 1,380 at 0.92 USD/EUR."
+    },
+    {
+      "type": "paid_demand",
+      "demand_proof": "signal",
+      "source_name": "Am I Cited community thread",
+      "source_url": "https://www.amicited.com/discussion/how-do-i-correct-misinformation-ai-responses-discussion",
+      "checked": "2026-12-29",
+      "quote": "AI keeps saying wrong things about our company. Has anyone successfully corrected misinformation in ChatGPT or Perplexity responses?",
+      "notes": "A public request for help from a company with exactly this problem. Anonymous post on a forum run by an AI visibility vendor; it is not proof of payment and not a purchase request. Recorded as a signal only, so it does not count as paid demand. A consultant reply says they fixed misinformation for a client and that the problem can return."
+    },
+    {
+      "type": "feasibility",
+      "source_name": "Self check",
+      "source_url": "https://example.test",
+      "checked": "2026-12-29",
+      "quote": "Public Python tooling and multilingual source-reading workflow available",
+      "notes": "browser-kit can capture assistant answers per language, and validation-kit keeps quotes and dates. The 28 to 40 answer scope used by low-price rivals is small enough to deliver in a few days. Main edge: comparing claims across several languages and linking each error to a primary source."
+    }
+  ]
+}

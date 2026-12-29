@@ -80,7 +80,9 @@ def brief(idea, result, issues):
         "",
         "- A verdict uses only the data in this file. Check every source yourself.",
         "- A vendor price list is not proof of paid demand. A paid-demand item "
-        "must show a buyer who paid or a public buyer signal.",
+        "must show a buyer payment (demand_proof 'payment', with the amount) or "
+        "a public buyer request to buy or hire (demand_proof 'buyer_request', "
+        "with the buyer named). A forum complaint or signal does not count.",
         "- 'Not found' is a result. Record the query and the date.",
         "- BOUNDED TEST means the evidence is complete enough for a short test "
         "with a stop rule. It does not prove sales.",

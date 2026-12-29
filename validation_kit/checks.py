@@ -1,6 +1,7 @@
 from datetime import date
 
 from .model import (
+    DEMAND_PROOFS,
     EVIDENCE_TYPES,
     MAX_TEST_DAYS,
     SEARCH_RESULTS,
@@ -11,6 +12,7 @@ from .model import (
     parse_date,
     route_steps,
 )
+from .verdict import counts_as_paid_demand
 
 # Search targets that should produce a matching evidence item.
 TARGET_EVIDENCE = {
@@ -137,6 +139,21 @@ def check(idea, today=None):
             fail(f"{where}: value_eur must be a number >= 0")
         if item_type == "price" and not is_number(value):
             warn(f"{where}: type 'price' has no value_eur; the verdict counts only competitor items with a value")
+        if item_type == "paid_demand":
+            proof = item.get("demand_proof")
+            if proof == "payment":
+                if not is_number(value) or value <= 0:
+                    fail(f"{where}: demand_proof 'payment' needs value_eur > 0 (the amount paid)")
+            elif proof == "buyer_request":
+                if not _text(item.get("buyer")):
+                    fail(f"{where}: demand_proof 'buyer_request' needs buyer (who asked to buy or hire)")
+            elif proof == "signal":
+                warn(f"{where}: demand_proof is 'signal'; it is kept as context and does not count as paid demand")
+            else:
+                warn(
+                    f"{where}: paid_demand needs demand_proof one of {', '.join(DEMAND_PROOFS)} "
+                    "to count; this item does not count"
+                )
         key = (url, _text(item.get("quote")).lower())
         if key[0] and key[1]:
             if key in seen:
@@ -151,6 +168,8 @@ def check(idea, today=None):
             continue
         if target == "price":
             ok = _has_price(valid_evidence)
+        elif target == "paid_demand":
+            ok = any(counts_as_paid_demand(item) for item in valid_evidence)
         else:
             ok = any(item.get("type") in wanted for item in valid_evidence)
         if not ok:

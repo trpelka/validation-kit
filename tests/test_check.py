@@ -49,10 +49,12 @@ def good_idea():
             },
             {
                 "type": "paid_demand",
+                "demand_proof": "payment",
                 "source_name": "Forum",
                 "source_url": "https://forum.test",
                 "checked": "2026-12-28",
                 "quote": "We paid for this pack",
+                "value_eur": 50,
             },
             {
                 "type": "feasibility",
@@ -134,6 +136,46 @@ class CheckTest(unittest.TestCase):
         result = verdict(idea)
         self.assertEqual(result["verdict"], "NOT ENOUGH EVIDENCE")
         self.assertTrue(any("paid-demand" in gap for gap in result["gaps"]))
+
+    def test_signal_does_not_count_as_paid_demand(self):
+        idea = good_idea()
+        idea["evidence"][2]["demand_proof"] = "signal"
+        issues = check(idea, today=TODAY)
+        self.assertEqual(fails(issues), [])
+        self.assertTrue(any("'signal'" in item for item in warns(issues)))
+        result = verdict(idea)
+        self.assertEqual(result["verdict"], "NOT ENOUGH EVIDENCE")
+        self.assertTrue(any("paid-demand" in gap for gap in result["gaps"]))
+
+    def test_missing_demand_proof_warns_and_does_not_count(self):
+        idea = good_idea()
+        del idea["evidence"][2]["demand_proof"]
+        issues = check(idea, today=TODAY)
+        self.assertEqual(fails(issues), [])
+        self.assertTrue(any("does not count" in item for item in warns(issues)))
+        self.assertEqual(verdict(idea)["verdict"], "NOT ENOUGH EVIDENCE")
+
+    def test_buyer_request_needs_buyer_name(self):
+        idea = good_idea()
+        idea["evidence"][2] = {
+            "type": "paid_demand",
+            "demand_proof": "buyer_request",
+            "source_name": "Forum",
+            "source_url": "https://forum.test",
+            "checked": "2026-12-28",
+            "quote": "Can you do this audit for us?",
+        }
+        self.assertTrue(any("needs buyer" in item for item in fails(check(idea, today=TODAY))))
+        idea["evidence"][2]["buyer"] = "Example Shop (named buyer)"
+        self.assertEqual(fails(check(idea, today=TODAY)), [])
+        self.assertEqual(verdict(idea)["verdict"], "BOUNDED TEST")
+
+    def test_payment_needs_positive_amount(self):
+        idea = good_idea()
+        idea["evidence"][2]["value_eur"] = 0
+        self.assertTrue(any("value_eur > 0" in item for item in fails(check(idea, today=TODAY))))
+        del idea["evidence"][2]["value_eur"]
+        self.assertTrue(any("value_eur > 0" in item for item in fails(check(idea, today=TODAY))))
 
     def test_price_type_counts_as_competitor_price(self):
         idea = good_idea()

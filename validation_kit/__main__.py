@@ -10,7 +10,9 @@ from .verdict import verdict
 
 TEMPLATE_HEADER = (
     "Replace every empty value and every YYYY-MM-DD date. Record every search, "
-    "including 'not_found'. A vendor price list is not proof of paid demand."
+    "including 'not_found'. A vendor price list is not proof of paid demand. "
+    "A paid_demand item needs demand_proof 'payment' (with value_eur) or "
+    "'buyer_request' (with buyer)."
 )
 
 

@@ -3,6 +3,8 @@ import re
 from datetime import date
 
 EVIDENCE_TYPES = ("competitor", "price", "paid_demand", "feasibility", "legal")
+DEMAND_PROOFS = ("payment", "buyer_request")
+SIGNAL_PROOF = "signal"
 SEARCH_TARGETS = ("paid_demand", "competitors", "price", "feasibility", "other")
 SEARCH_RESULTS = ("found", "not_found")
 MAX_TEST_DAYS = 30

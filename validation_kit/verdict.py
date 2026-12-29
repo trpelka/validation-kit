@@ -1,4 +1,17 @@
-from .model import MAX_TEST_DAYS, is_number, route_steps
+from .model import DEMAND_PROOFS, MAX_TEST_DAYS, is_number, route_steps
+
+
+def counts_as_paid_demand(item):
+    """Only a buyer payment or a named public buyer request counts."""
+    if item.get("type") != "paid_demand":
+        return False
+    proof = item.get("demand_proof")
+    if proof == "payment":
+        value = item.get("value_eur")
+        return is_number(value) and value > 0
+    if proof == "buyer_request":
+        return bool(str(item.get("buyer") or "").strip())
+    return False
 
 
 def verdict(idea):
@@ -12,7 +25,7 @@ def verdict(idea):
         if item.get("type") in ("competitor", "price")
         and is_number(item.get("value_eur"))
     ]
-    paid_demand = [item for item in evidence if item.get("type") == "paid_demand"]
+    paid_demand = [item for item in evidence if counts_as_paid_demand(item)]
     feasibility = [item for item in evidence if item.get("type") == "feasibility"]
     not_found_demand = [
         item
@@ -28,8 +41,10 @@ def verdict(idea):
         )
     if not paid_demand:
         gaps.append(
-            "Need at least 1 paid-demand item: a source that shows a buyer paid, "
-            "or a public buyer signal. A vendor price list is not proof of demand."
+            "Need at least 1 paid-demand item: a buyer payment "
+            "(demand_proof 'payment' with value_eur > 0), or a public buyer "
+            "request to buy or hire (demand_proof 'buyer_request' with buyer). "
+            "A forum complaint, a signal or a vendor price list is not proof."
         )
     if not feasibility:
         gaps.append(
