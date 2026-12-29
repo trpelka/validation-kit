@@ -1,0 +1,76 @@
+{
+  "slug": "regulatory-impact-brief",
+  "idea": "Cited monthly product-rule impact brief for small EU sellers",
+  "buyer": "Small EU marketplace sellers and prep agencies in one product niche",
+  "price_planned_eur": 49,
+  "time_budget_days": 30,
+  "stop_rule": "Stop after 30 days if there are no paid orders and fewer than 10 replies or sample requests from 20 contacts.",
+  "route_to_buyer": [
+    "Offer the brief to 10 prep firms and 10 sellers who already asked about GPSR packs",
+    "Post one sample brief in 2 seller forums with a fixed monthly price",
+    "Ask 3 e-commerce agencies to add the brief to their client service as a paid add-on"
+  ],
+  "searches": [
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "competitors",
+      "query": "marketplace sellers pay monthly product compliance service GPSR updates price",
+      "result": "found",
+      "note": "Vendors with public prices listed in the evidence. Self-serve tools start at about EUR 19 a month; a human legal monitoring service costs EUR 171 a month after a direct-request discount."
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "competitors",
+      "query": "product compliance subscription ecommerce seller EU regulations price per month",
+      "result": "found",
+      "note": "More public prices: AnnexRadar from EUR 19 a month, ConformRadar EUR 19 a month, SafeCart EUR 29 a month, RangeClear EUR 49 a month, PPWR Connect EUR 29 a month."
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "paid_demand",
+      "query": "worth paying compliance consultant monthly marketplace seller forum GPSR product rules",
+      "result": "not_found",
+      "note": "Sellers discuss paying for an EU Responsible Person and GPSR listing work: one says EAS costs about GBP 300 a year, and a Freelancer GPSR bulk-upload job shows a EUR 30 to 250 budget, completed and paid on delivery. No buyer said they paid for a monthly impact brief."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "competitor",
+      "source_name": "trade-e-bility Legal Monitoring",
+      "source_url": "https://www.trade-e-bility.com/legal-monitoring-fast-lane",
+      "checked": "2026-12-29",
+      "quote": "Legal Monitoring for 1 EU country: €190 per month",
+      "value_eur": 190,
+      "notes": "Basic package: quarterly 90-minute call, written report, up to 5 product categories, 1 EU country. Price after the 10% direct-request discount is EUR 171 a month. Advanced covers 5 EU countries for EUR 290 a month. This is the human brief model, already on sale."
+    },
+    {
+      "type": "competitor",
+      "source_name": "AnnexRadar",
+      "source_url": "https://annexradar.com/pricing",
+      "checked": "2026-12-29",
+      "quote": "€19 /mo",
+      "value_eur": 19,
+      "notes": "Micro-Maker plan, up to 5 SKUs, for cosmetics sellers. Weekly checks of five EU sources, email alerts, monthly monitoring log PDF. Brand plan EUR 39 a month adds an impact dossier for each change."
+    },
+    {
+      "type": "competitor",
+      "source_name": "ConformRadar",
+      "source_url": "https://conformradar.com/en/pricing",
+      "checked": "2026-12-29",
+      "quote": "€19 excl. VAT / month or €190 excl. VAT per year, 2 months free",
+      "value_eur": 19,
+      "notes": "Shop monitoring for French online shops, pre-sale stage. A full one-off audit is EUR 49; agency plan is EUR 99 a month for 10 shops. Shows the low price of automated shop checks."
+    },
+    {
+      "type": "feasibility",
+      "source_name": "Self check",
+      "source_url": "https://example.test",
+      "checked": "2026-12-29",
+      "quote": "Public Python tooling and multilingual source-reading workflow available",
+      "notes": "A cited brief can be drafted with browser-kit captures, reg-radar sources and native reading in several languages. Margin risk: automated alerts cost EUR 19 to EUR 29 a month, so the human part must be clearly better to sell at EUR 49."
+    }
+  ]
+}

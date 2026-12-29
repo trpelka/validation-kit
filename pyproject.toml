@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "validation-kit"
+version = "0.2.0"
+description = "Check a product idea against evidence rules before you build"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.scripts]
+validation-kit = "validation_kit.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["validation_kit*"]

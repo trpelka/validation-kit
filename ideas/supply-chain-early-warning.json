@@ -1,0 +1,85 @@
+{
+  "slug": "supply-chain-early-warning",
+  "idea": "Cited CEE supplier early-warning brief for importers",
+  "buyer": "Small EU importers and due-diligence firms that check Polish and Czech suppliers",
+  "price_planned_eur": 90,
+  "time_budget_days": 30,
+  "stop_rule": "Stop after 30 days if there are no paid orders and no sample requests from 10 contacts.",
+  "route_to_buyer": [
+    "Send one free sample brief to 5 small EU importers in one niche and 5 due-diligence firms, found through LinkedIn and industry directories",
+    "Post the sample brief in 2 importer communities with one fixed price per brief",
+    "Ask 3 Polish and Czech sourcing agents to resell the brief with their own name"
+  ],
+  "searches": [
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "competitors",
+      "query": "supply chain risk monitoring platform small business pricing supplier insolvency alerts",
+      "result": "found",
+      "note": "Vendor pricing pages listed in the evidence below. Prices run from about $29 a month for 10 suppliers to $18,500 a year."
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "paid_demand",
+      "query": "\"willing to pay\" OR \"paid for\" supplier risk monitoring service importer small business reddit",
+      "result": "not_found",
+      "note": "Found vendor offers and one forum thread where a seller asks if buyers would pay. No buyer said they paid. An anonymous service provider in the thread said buyers who need it will not pay more than GBP 40, and the ones who pay GBP 400 already have an auditor."
+    },
+    {
+      "date": "2026-12-29",
+      "where": "Google (web search)",
+      "target": "paid_demand",
+      "query": "outsourced supplier due diligence Poland Czech Republic small importers service price per supplier",
+      "result": "not_found",
+      "note": "Found offers only: AssociatePro PLN 199 per supplier per month, Supplier Watch CZ from 190 Kc per month, Fiverr from $20 per check, SinoSource from EUR 89 per month, Prevalent $10,500 for 100 suppliers. No buyer-side payment evidence."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "competitor",
+      "source_name": "Supplier Watch CZ",
+      "source_url": "https://supplierwatch.cz/",
+      "checked": "2026-12-29",
+      "quote": "Starter 50 suppliers 190 Kč / month or 1,900 Kč / year",
+      "value_eur": 8,
+      "notes": "Daily checks of five Czech official registers (VAT, insolvency, business register, risky e-shops). English alerts with Czech wording, monthly PDF. About EUR 8 at 24.4 CZK/EUR. Direct low-price rival in Czechia."
+    },
+    {
+      "type": "competitor",
+      "source_name": "AssociatePro supplier risk assessment",
+      "source_url": "https://associatepro.ai/pricing/supplier-risk-assessment",
+      "checked": "2026-12-29",
+      "quote": "PLN 199 per supplier / month",
+      "value_eur": 47,
+      "notes": "Polish-register research with one source link per fact. AML and KYC plan needed first, from PLN 19 a month. About EUR 47 at 4.25 PLN/EUR. Direct rival in Poland."
+    },
+    {
+      "type": "competitor",
+      "source_name": "SupplierRadar",
+      "source_url": "https://getsupplierradar.com/pricing",
+      "checked": "2026-12-29",
+      "quote": "SupplierRadar costs $0 to watch one supplier, $29 a month to watch 10 (Starter, after a 14-day free trial), $79 for 50 (Pro) and $199 for 200 suppliers and 5 users (Team); yearly billing is ten months' price.",
+      "value_eur": 27,
+      "notes": "Covers US FDA import records only, not CEE registers. Low-price anchor: about EUR 27 at 0.92 USD/EUR."
+    },
+    {
+      "type": "competitor",
+      "source_name": "ChainsSignal",
+      "source_url": "https://chainsignal.co/pricing",
+      "checked": "2026-12-29",
+      "quote": "$899/ month Billed annually",
+      "value_eur": 830,
+      "notes": "Professional plan, up to 100 suppliers, weekly supply brief. High-end anchor: about EUR 830 at 0.92 USD/EUR."
+    },
+    {
+      "type": "feasibility",
+      "source_name": "Self check",
+      "source_url": "https://example.test",
+      "checked": "2026-12-29",
+      "quote": "Public Python tooling and multilingual source-reading workflow available",
+      "notes": "The tools and language skills exist. Main cost risk: an anonymous service provider in the InventoryX thread says a remote supplier check takes four to six hours. At EUR 90 that is close to the money ceiling buyers stated in the same thread (GBP 40 to GBP 90 per check)."
+    }
+  ]
+}

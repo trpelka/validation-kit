@@ -1,0 +1,76 @@
+{
+  "slug": "gpsr-packs",
+  "idea": "Reviewed GPSR document packs in 10+ languages",
+  "buyer": "Small EU marketplace sellers and prep agencies",
+  "price_planned_eur": 59,
+  "time_budget_days": 30,
+  "stop_rule": "Stop after 30 days if there are no paid orders and fewer than 10 replies or sample requests.",
+  "route_to_buyer": [
+    "Link the GitHub repo from the ProZ and LinkedIn profiles",
+    "Send one offer to 10 prep firms and 10 e-commerce agencies",
+    "Answer seller-forum questions with the free checklist"
+  ],
+  "searches": [
+    {
+      "date": "2026-12-28",
+      "where": "Google and vendor sites",
+      "target": "competitors",
+      "query": "GPSR document pack price",
+      "result": "found",
+      "note": "Vendor price pages listed in the evidence below"
+    },
+    {
+      "date": "2026-12-28",
+      "where": "Google",
+      "target": "paid_demand",
+      "query": "GPSR pack review paid",
+      "result": "not_found",
+      "note": "No public buyer evidence found. Vendor price pages are not proof of paid demand."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "competitor",
+      "source_name": "GPSR Kit",
+      "source_url": "https://gpsr-kit.com",
+      "checked": "2026-12-28",
+      "quote": "€29 per product, one-time, 8 languages included",
+      "value_eur": 29,
+      "notes": "Generates 4 documents, free preview"
+    },
+    {
+      "type": "competitor",
+      "source_name": "EAS",
+      "source_url": "https://easproject.com/pricing",
+      "checked": "2026-12-28",
+      "quote": "GPSR 1: €199/year, covers 1 product type",
+      "value_eur": 199,
+      "notes": "Annual service, EU authorised representative included"
+    },
+    {
+      "type": "competitor",
+      "source_name": "Mica Consult",
+      "source_url": "https://micaconsult.com/product-labels-safety-information",
+      "checked": "2026-12-28",
+      "quote": "€99 per product in 5 languages; €180 in 10; +€17 per extra language",
+      "value_eur": 99,
+      "notes": "Texts for designer or printer"
+    },
+    {
+      "type": "feasibility",
+      "source_name": "Self check",
+      "source_url": "https://example.test",
+      "checked": "2026-12-28",
+      "quote": "Public Python tooling and multilingual source-reading workflow available",
+      "notes": "Generator is built and tested. Real work is native review of each phrase file."
+    },
+    {
+      "type": "legal",
+      "source_name": "Regulation (EU) 2023/988",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng",
+      "checked": "2026-12-28",
+      "quote": "Article 19 sets the information required in online offers; Articles 9(7) and 11(4) set the language rule",
+      "notes": "Applies from 13 December 2024"
+    }
+  ]
+}
